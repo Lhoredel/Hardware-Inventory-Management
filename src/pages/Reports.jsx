@@ -1,0 +1,7 @@
+import { useInventory } from "../context/InventoryContext";
+import DataTable from "../components/DataTable";
+const peso = value => "₱" + Number(value || 0).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export default function Reports() {
+  const { products, transactions } = useInventory(); const low = products.filter(p => p.qty <= p.minimum); const value = products.reduce((sum, p) => sum + p.qty * p.price, 0);
+  return <><div className="page-heading"><div><span className="eyebrow">ANALYTICS</span><h1>Reports</h1><p>Inventory valuation and stock status summary.</p></div><button className="btn secondary" onClick={() => window.print()}>Print report</button></div><section className="report-grid"><div className="report-tile"><span>Inventory value</span><b>{peso(value)}</b></div><div className="report-tile"><span>Product types</span><b>{products.length}</b></div><div className="report-tile"><span>Low stock items</span><b>{low.length}</b></div><div className="report-tile"><span>Transactions</span><b>{transactions.length}</b></div></section><section className="panel"><div className="panel-heading"><div><h2>Low Stock Alert</h2><p>Products at or below their minimum stock level.</p></div></div><DataTable columns={[{ key: "name", label: "Product" }, { key: "category", label: "Category" }, { key: "qty", label: "Available" }, { key: "minimum", label: "Minimum stock" }]} rows={low}/></section></>;
+}
