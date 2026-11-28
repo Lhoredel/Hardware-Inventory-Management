@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Hardware Inventory Management
 
 A React and Vite application for managing hardware inventory, stock movements, categories, suppliers, users, and reports. The interface uses a glassy sidebar and dashboard theme.
@@ -24,3 +25,6 @@ A React and Vite application for managing hardware inventory, stock movements, c
 npm install
 cp .env.example .env
 npm run dev
+=======
+# Hardware-Inventory-Management
+>>>>>>> origin/main
