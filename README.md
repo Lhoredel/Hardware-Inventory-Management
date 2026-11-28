@@ -1,30 +1,26 @@
-# Hardware Inventory Management System
+# Hardware Inventory Management
 
-React + Vite inventory management frontend based on the supplied login and dashboard references.
+A React and Vite application for managing hardware inventory, stock movements, categories, suppliers, users, and reports. The interface uses a glassy sidebar and dashboard theme.
+
+## Features
+
+- Inventory and product management
+- Stock-in and stock-out records
+- Stock history
+- Category and supplier management
+- User management
+- Dashboard reports
+- Authentication and protected routes
+- Responsive glass-style UI
 
 ## Requirements
-- Node.js 18+
+
+- Node.js
 - npm
 
-## Installation
+## Setup
+
 ```bash
 npm install
+cp .env.example .env
 npm run dev
-```
-Open the Vite URL shown in the terminal, normally http://localhost:5173.
-
-## Build
-```bash
-npm run build
-npm run preview
-```
-
-## Demo login
-- Username: `admin`
-- Password: `admin123`
-
-## Included modules
-Dashboard, Inventory, Add Product, Categories, Suppliers, Stock In, Stock Out, Stock History, Users, Reports, Settings.
-
-## Data storage
-This starter uses browser localStorage. It is a frontend demonstration, not a production security implementation. Login is a demo-only check. Connect a secure backend and database before using real business data. The API helper is prepared in `src/services/api.js`.
